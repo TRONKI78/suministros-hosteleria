@@ -509,3 +509,10 @@ a.btn{text-decoration:none}
 .hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#1E3AA0,#2BA8A2 60%,#FFD23F)}
 .hero-logo{position:relative;filter:drop-shadow(0 6px 14px rgba(30,58,160,.16))}
 .hero p{position:relative;margin-top:8px}
+
+/* Portada sin recuadro: el logo (recoloreado con la paleta) va directamente sobre el fondo de la web,
+   con sombra en relieve y un halo suave detrás */
+.hero{background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(43,168,162,.16),transparent 70%);border:0;box-shadow:none;border-radius:0;padding:6px 0 4px;overflow:visible}
+.hero::before{content:none}
+.hero-logo{filter:drop-shadow(1px 2px 0 rgba(255,255,255,.9)) drop-shadow(2px 4px 0 rgba(18,59,57,.18)) drop-shadow(0 14px 22px rgba(23,112,107,.25))}
+.hero p{color:#000}
