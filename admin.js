@@ -14,10 +14,10 @@ const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 // Pedidos de hoy de otros clientes (ejemplo)
 const SEED=[
- {n:'SH-25850',cli:'Restaurante El Pinar',h:'08:42',st:'prep',slot:'Mañana 8–11 h',notes:'Dejar en cocina, entrada por la calle de atrás',items:[[2,6],[8,4],[14,2],[16,1]]},
+ {n:'SH-25850',cli:'Restaurante El Pinar',h:'08:42',st:'prep',slot:'Mañana 8–11 h',notes:'Dejar en cocina, entrada por la calle de atrás',items:[[5,4],[8,4],[14,2],[16,1]]},
  {n:'SH-25849',cli:'Cafetería Mercat',h:'08:15',st:'prep',slot:'Mañana 11–14 h',notes:'',items:[[7,3],[10,2],[17,2]]},
  {n:'SH-25846',cli:'Hotel Mar Blau',h:'07:58',st:'reparto',slot:'Hoy 8–11 h',notes:'Preguntar por Marta en recepción',items:[[5,6],[13,2],[18,4],[19,2]]},
- {n:'SH-25844',cli:'Bar Ca la Pepa',h:'07:31',st:'reparto',slot:'Hoy 8–11 h',notes:'',items:[[1,10],[6,2],[15,6]]},
+ {n:'SH-25844',cli:'Bar Ca la Pepa',h:'07:31',st:'reparto',slot:'Hoy 8–11 h',notes:'',items:[[7,2],[6,2],[15,6]]},
  {n:'SH-25843',cli:'Pizzería Nápoles',h:'07:05',st:'ok',slot:'Hoy 8–11 h',notes:'',items:[[9,6],[11,2],[12,3]]}
 ];
 // Compras del mes antes de hoy y ventas de los 6 días anteriores (ejemplo)
@@ -26,7 +26,8 @@ const CLIENTES=[['Hotel Mar Blau','Malvarrosa',1840.50,9],['Restaurante El Pinar
 const SEMANA=[812.40,1043.90,756.20,1189.70,968.30,1102.50];
 
 let adminSt=load('sh-admin',{}), filtro='todos', oq='', pq='';
-const base=it=>it.reduce((s,[id,n])=>s+(byId[id]?byId[id].p:0)*n,0);
+const base=it=>it.reduce((s,[id,n])=>s+((byId[id]&&byId[id].p)||0)*n,0);
+const foto=p=>p.img?`<img src="${p.img}" alt="">`:p.e;
 const total=it=>base(it)*(1+IVA);
 const units=it=>it.reduce((s,[,n])=>s+n,0);
 
@@ -69,7 +70,7 @@ function renderHoy(){
   $('#today').textContent=$('#today').dataset.date+(prep?` · ${prep} ${prep===1?'pedido':'pedidos'} por preparar`:' · Todo al día');
   const u={}; hoy.forEach(o=>o.items.forEach(([id,n])=>u[id]=(u[id]||0)+n));
   const top=Object.entries(u).sort((a,b)=>b[1]-a[1]).slice(0,4);
-  $('#topHoy').innerHTML=top.map(([id,n],i)=>{const p=byId[id];return `<div class="top-it${i===0?' first':''}"><div class="ti-h"><span class="ti-e" style="background:${catBg[p.cat]}">${p.e}</span><span class="ti-c">${catName[p.cat]}</span></div>
+  $('#topHoy').innerHTML=top.map(([id,n],i)=>{const p=byId[id];return `<div class="top-it${i===0?' first':''}"><div class="ti-h"><span class="ti-e${p.img?' has-img':''}" style="background:${p.img?'#fff':catBg[p.cat]}">${foto(p)}</span><span class="ti-c">${catName[p.cat]}</span></div>
     <b>${n} uds</b><span class="ti-n">${esc(p.n)}</span><span class="tag-st ${i===0?'ok':'neutral'}">${i===0?'Nº 1 del día':'Puesto '+(i+1)}</span></div>`}).join('')||'<p class="empty-row">Aún no hay ventas hoy.</p>';
   renderChart([...SEMANA,v]);
   $('#recent').innerHTML=orderRows(all.slice(0,6),{compact:true});
@@ -104,15 +105,15 @@ function renderPedidos(){
 }
 function renderProductos(){
   const t=pq.trim().toLowerCase(), l=P.filter(p=>!t||(p.n+' '+p.ref).toLowerCase().includes(t));
-  $('#pInfo').textContent=`${P.length} productos · ${P.filter(p=>p.out).length} agotados`;
+  $('#pInfo').textContent=`${P.length} productos · ${P.filter(p=>p.p==null).length} sin precio · ${P.filter(p=>p.out).length} agotados`;
   $('#ptbl').innerHTML=`<thead><tr><th>Producto</th><th>Categoría</th><th class="r">Precio (IVA incl.)</th><th>Disponible</th></tr></thead><tbody>`+
-  (l.map(p=>{const chg=Math.abs(p.p-ORIG[p.id])>.001;
-    return `<tr class="${p.out?'off':''}"><td data-l="Producto"><div class="prodc"><span class="ti-e" style="background:${catBg[p.cat]}">${p.e}</span><div><b>${esc(p.n)}</b><small>${p.ref} · ${esc(p.f)}</small></div></div></td>
+  (l.map(p=>{const chg=p.p!=null&&ORIG[p.id]!=null&&Math.abs(p.p-ORIG[p.id])>.001;
+    return `<tr class="${p.out?'off':''}"><td data-l="Producto"><div class="prodc"><span class="ti-e${p.img?' has-img':''}" style="background:${p.img?'#fff':catBg[p.cat]}">${foto(p)}</span><div><b>${esc(p.n)}</b><small>${p.ref} · ${esc(p.f)}</small></div></div></td>
     <td data-l="Categoría">${catName[p.cat]}</td>
-    <td data-l="Precio" class="r"><label class="price-in"><input type="number" inputmode="decimal" step="0.05" min="0.05" max="9999" value="${(p.p*(1+IVA)).toFixed(2)}" data-price="${p.id}" id="pr-${p.id}" aria-label="Precio de ${esc(p.n)}"><span>€</span></label>${chg?`<small>Antes ${eur(ORIG[p.id]*(1+IVA))}</small>`:''}</td>
+    <td data-l="Precio" class="r"><label class="price-in"><input type="number" inputmode="decimal" step="0.05" min="0.05" max="9999" value="${p.p==null?'':(p.p*(1+IVA)).toFixed(2)}" placeholder="—" data-price="${p.id}" id="pr-${p.id}" aria-label="Precio de ${esc(p.n)}"><span>€</span></label>${chg?`<small>Antes ${eur(ORIG[p.id]*(1+IVA))}</small>`:''}</td>
     <td data-l="Disponible"><button class="switch" role="switch" aria-checked="${!p.out}" data-av="${p.id}" aria-label="Disponible: ${esc(p.n)}"></button></td></tr>`}).join('')||'<tr><td class="empty-row" colspan="4">No hay productos con ese nombre.</td></tr>')+'</tbody>';
 }
-function saveCat(){const o={};P.forEach(p=>{if(Math.abs(p.p-ORIG[p.id])>.001||p.out)o[p.id]={p:p.p,out:!!p.out}});store('sh-catalogo',o)}
+function saveCat(){const o={};P.forEach(p=>{const chg=p.p!=null&&(ORIG[p.id]==null||Math.abs(p.p-ORIG[p.id])>.001);if(chg||p.out)o[p.id]={p:chg?p.p:null,out:!!p.out}});store('sh-catalogo',o)}
 function renderClientes(){
   const hoy=allOrders().filter(o=>o.hoy), add={};
   hoy.forEach(o=>add[o.cli]=(add[o.cli]||0)+total(o.items));
@@ -138,7 +139,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
   const id=e.target.dataset&&e.target.dataset.price; if(!id) return;
   const v=Math.round(parseFloat(String(e.target.value).replace(',','.'))*100)/100, p=byId[id];
-  if(!(v>0&&v<10000)){e.target.value=(p.p*(1+IVA)).toFixed(2);toast('Escribe un precio entre 0,05 € y 9.999 €');return}
+  if(!(v>0&&v<10000)){e.target.value=p.p==null?'':(p.p*(1+IVA)).toFixed(2);toast('Escribe un precio entre 0,05 € y 9.999 €');return}
   p.p=v/(1+IVA);saveCat();renderAll();toast(`${p.n}: ${eur(v)} IVA incluido`);
 });
 $('#oq').addEventListener('input',e=>{oq=e.target.value;renderPedidos()});

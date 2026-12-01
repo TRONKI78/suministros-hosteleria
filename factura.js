@@ -25,7 +25,7 @@ function fecha(o){
   return d;
 }
 // Precio sin IVA con el que se hizo el pedido (si se guardó) o el actual
-function precio(o,p){return o.precios && o.precios[p.id]!=null ? o.precios[p.id] : p.p}
+function precio(o,p){return o.precios && o.precios[p.id]!=null ? o.precios[p.id] : (p.p||0)}
 
 function html(o,cliente){
   var byId={}; window.SH_DATA.P.forEach(function(p){byId[p.id]=p});

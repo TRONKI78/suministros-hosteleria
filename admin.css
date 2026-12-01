@@ -290,3 +290,7 @@ body.dash::before{background:#1B7F7A}
 
 /* Arriba a la derecha: logo redondo de la app en lugar de iniciales */
 .me-logo{width:38px;height:38px;border-radius:50%;background:#000;border:2px solid #FFF8E7;flex:none;display:block}
+
+/* Fotos de producto en el panel */
+.ti-e.has-img{border:1px solid var(--d-line);overflow:hidden;padding:2px}
+.ti-e img{width:100%;height:100%;object-fit:contain;display:block}

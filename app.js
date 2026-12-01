@@ -4,7 +4,7 @@ const IVA=0.21;
 const {CATS,P}=window.SH_DATA;
 const catBg=Object.fromEntries(CATS.map(c=>[c[0],c[3]]));
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const RANK=[[5,412],[13,377],[17,298],[1,251],[15,190]];
+const RANK=[[5,412],[13,377],[17,298],[6,251],[15,190]];
 const CLIENTE='Bar La Lonja';
 const SLOTS=[['Mañana','8–11 h'],['Mañana','11–14 h'],['Jueves','8–11 h']];
 let orders=window.SH_DATA.ORDERS.map(o=>({...o}));
@@ -15,17 +15,24 @@ let cart={}, cat='todo', q='', iva=true, slot=0, points=1840;
 try{const s=JSON.parse(localStorage.getItem('sh-pedidos')||'{}');cart=s.cart||{};iva=s.ivaIncl!==undefined?!!s.ivaIncl:true;if(s.points)points=s.points;if(s.orders)orders=s.orders}catch(e){}
 const save=()=>{try{localStorage.setItem('sh-pedidos',JSON.stringify({cart,ivaIncl:iva,points,orders}))}catch(e){}};
 const show=v=>iva?v*(1+IVA):v;
-const sumItems=it=>it.reduce((s,[id,n])=>s+byId[id].p*n,0);
+const sumItems=it=>it.reduce((s,[id,n])=>s+((byId[id]&&byId[id].p)||0)*n,0);
+const sinPrecio=p=>p.p==null;
+// Limpia del carrito y de los pedidos guardados productos que ya no existen en el catálogo
+Object.keys(cart).forEach(id=>{if(!byId[id]||sinPrecio(byId[id]))delete cart[id]});
+orders=orders.map(o=>({...o,items:(o.items||[]).filter(([id])=>byId[id])})).filter(o=>o.items.length);
 const items=()=>Object.entries(cart).filter(([,n])=>n>0).map(([id,n])=>[+id,n]);
 
 function stepper(id,n){return `<div class="step"><button class="minus" data-dec="${id}" aria-label="Quitar uno">−</button><output>${n}</output><button class="plus" data-inc="${id}" aria-label="Añadir uno">+</button></div>`}
+function foto(p){return p.img?`<img src="${p.img}" alt="" loading="lazy">`:p.e}
+function precio(p){return sinPrecio(p)?'<div class="price soon">Precio próximamente<small>Consúltanos</small></div>'
+  :`<div class="price">${eur(show(p.p))}${p.o?`<s>${eur(show(p.o))}</s>`:''}<small>${iva?'IVA incluido':'+ IVA'}</small></div>`}
 function card(p){
   const n=cart[p.id]||0, cls=p.out?'':p.o?' hl':p.low?' low':'';
   const tag=p.out?'<span class="pill out">Agotado</span>':p.o?`<span class="pill gold">-${Math.round((1-p.p/p.o)*100)} %</span>`:p.low?`<span class="pill coral">Quedan ${p.low}</span>`:'';
-  return `<article class="pcard${cls}"><button class="thumb" style="background:${catBg[p.cat]}" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.n)}">${p.e}</button>
+  return `<article class="pcard${cls}"><button class="thumb${p.img?' has-img':''}" style="background:${p.img?'#fff':catBg[p.cat]}" data-open="${p.id}" aria-label="Ver ficha de ${esc(p.n)}">${foto(p)}</button>
   <div class="pbody"><div class="tags"><span class="ref">${p.ref}</span>${tag}</div><h3>${p.n}</h3><span class="meta">${p.f}</span>
-  <div class="prow"><div class="price">${eur(show(p.p))}${p.o?`<s>${eur(show(p.o))}</s>`:''}<small>${iva?'IVA incluido':'+ IVA'}</small></div>
-  ${p.out?'<button class="btn btn-ghost add" disabled>Agotado</button>':n?stepper(p.id,n):`<button class="btn btn-soft add" data-inc="${p.id}">Añadir</button>`}</div></div></article>`;
+  <div class="prow">${precio(p)}
+  ${sinPrecio(p)?'<button class="btn btn-ghost add" data-open="'+p.id+'">Ver ficha</button>':p.out?'<button class="btn btn-ghost add" disabled>Agotado</button>':n?stepper(p.id,n):`<button class="btn btn-soft add" data-inc="${p.id}">Añadir</button>`}</div></div></article>`;
 }
 function renderList(){
   const t=q.trim().toLowerCase();
@@ -63,7 +70,7 @@ function renderCart(){
   const b=$('#badge'); if(b.textContent!==String(u||'')){b.textContent=u||'';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
   $('#cbar').hidden=!u; $('#app').classList.toggle('has-cart',!!u);
   $('#cbarN').textContent=`${u} ${u===1?'artículo':'artículos'} · Ver pedido`; $('#cbarT').textContent=eur(tot);
-  $('#lines').innerHTML=it.length?it.map(([id,n])=>{const p=byId[id];return `<li><span class="thumb" style="background:${catBg[p.cat]}">${p.e}</span><span class="nm">${p.n}<small>${n} × ${eur(show(p.p))} = ${eur(show(p.p*n))} ${iva?'IVA incl.':'+ IVA'}</small></span>${stepper(id,n)}</li>`}).join('')
+  $('#lines').innerHTML=it.length?it.map(([id,n])=>{const p=byId[id];return `<li><span class="thumb${p.img?' has-img':''}" style="background:${p.img?'#fff':catBg[p.cat]}">${foto(p)}</span><span class="nm">${p.n}<small>${n} × ${eur(show(p.p))} = ${eur(show(p.p*n))} ${iva?'IVA incl.':'+ IVA'}</small></span>${stepper(id,n)}</li>`}).join('')
     :`<li class="empty"><span class="emo">🍽️</span>Tu pedido está vacío. Añade productos desde el catálogo.</li>`;
   $('#cartBody').hidden=!it.length;
   $('#slots').innerHTML=SLOTS.map(([d,h],i)=>`<button data-slot="${i}" aria-pressed="${i===slot}">${d}<small>${h}</small></button>`).join('');
@@ -72,19 +79,19 @@ function renderCart(){
 }
 function renderDetail(id){
   const p=byId[id], n=cart[id]||0;
-  $('#det').innerHTML=`<div class="dart" style="background:${catBg[p.cat]}">${p.e}</div>
+  $('#det').innerHTML=`<div class="dart${p.img?' has-img':''}" style="background:${p.img?'#fff':catBg[p.cat]}">${foto(p)}</div>
   <div class="dinfo"><div class="tags"><span class="ref">REF. ${p.ref}</span>${p.o?'<span class="pill gold">Oferta flash</span>':''}${p.low?`<span class="pill coral">Quedan ${p.low}</span>`:''}</div>
   <h3>${p.n}</h3><span class="meta">${p.f}</span></div>
-  <div class="specs">${p.s.map(([k,v])=>`<div><span>${k.toUpperCase()}</span><b>${v}</b></div>`).join('')}</div>
-  <div class="dbuy"><div class="price">${eur(show(p.p))}${p.o?`<s>${eur(show(p.o))}</s>`:''}<small>${iva?'IVA incluido':'+ IVA'}</small></div>
-  ${p.out?'<button class="btn btn-ghost" disabled>Agotado</button>':n?stepper(id,n):`<button class="btn btn-primary" data-inc="${id}">Añadir al pedido</button>`}</div>`;
+  ${p.s.length?`<div class="specs">${p.s.map(([k,v])=>`<div><span>${k.toUpperCase()}</span><b>${v}</b></div>`).join('')}</div>`:'<p class="meta">Descripción y ficha técnica próximamente.</p>'}
+  <div class="dbuy">${precio(p)}
+  ${sinPrecio(p)?'<button class="btn btn-ghost" disabled>Próximamente</button>':p.out?'<button class="btn btn-ghost" disabled>Agotado</button>':n?stepper(id,n):`<button class="btn btn-primary" data-inc="${id}">Añadir al pedido</button>`}</div>`;
 }
 let detId=null;
 function renderAll(){renderList();renderCart();if(detId)renderDetail(detId)}
 
 let tt; function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1800)}
 function sheet(id){['#cartSheet','#detSheet'].forEach(s=>$(s).classList.toggle('on',s===id));$('#shade').classList.toggle('on',!!id);if(id!=='#detSheet')detId=null}
-function change(id,d){if(d>0&&byId[id].out)return;cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];save();renderAll();if(d>0&&cart[id]===1)toast(`${byId[id].e} Añadido al pedido`)}
+function change(id,d){if(d>0&&(byId[id].out||sinPrecio(byId[id])))return;cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];save();renderAll();if(d>0&&cart[id]===1)toast(`${byId[id].e} Añadido al pedido`)}
 
 function confirmOrder(){
   const it=items(); if(!it.length) return;
@@ -110,7 +117,7 @@ document.addEventListener('click',e=>{
   else if(d.open){detId=+d.open;renderDetail(detId);sheet('#detSheet')}
   else if(d.slot!==undefined){slot=+d.slot;renderCart()}
   else if(d.fact!==undefined) window.SH_FACTURA.abrir(orders[+d.fact],CLIENTE);
-  else if(d.repeat!==undefined){orders[+d.repeat].items.forEach(([id,n])=>{if(!byId[id].out)cart[id]=(cart[id]||0)+n});save();renderAll();sheet('#cartSheet');toast('🔁 Pedido cargado: ajusta cantidades')}
+  else if(d.repeat!==undefined){orders[+d.repeat].items.forEach(([id,n])=>{if(byId[id]&&!byId[id].out&&!sinPrecio(byId[id]))cart[id]=(cart[id]||0)+n});save();renderAll();sheet('#cartSheet');toast('🔁 Pedido cargado: ajusta cantidades')}
   else if(b.hasAttribute('data-close')) sheet(null);
 });
 $('#cartBtn').onclick=()=>sheet('#cartSheet');

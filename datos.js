@@ -7,10 +7,12 @@ var CATS=[
   ['limp','Limpieza','🧴','#E3F1FB'],['celu','Celulosa','🧻','#F1ECE0']];
 // o: precio anterior (oferta) · low: últimas unidades · s: ficha técnica
 var P=[
- {id:1,cat:'mant',e:'🏁',n:'Mantel de cuadros rojo 100×100',f:'Unidad · algodón-poliéster',ref:'MT-1001',p:7.90,s:[['Tejido','50 % algodón'],['Medida','100×100 cm'],['Lavado','60 °C'],['Color','Rojo y blanco']]},
- {id:2,cat:'mant',e:'⬜',n:'Mantel blanco liso 140×140',f:'Unidad · algodón 100 %',ref:'MT-1402',p:12.90,s:[['Tejido','Algodón 100 %'],['Medida','140×140 cm'],['Lavado','90 °C'],['Acabado','Antimanchas']]},
- {id:3,cat:'mant',e:'🟫',n:'Cubremantel crudo 100×100',f:'Unidad · efecto lino',ref:'MT-1003',p:6.50,o:7.40,s:[['Tejido','Poliéster'],['Medida','100×100 cm'],['Lavado','40 °C'],['Color','Crudo']]},
- {id:4,cat:'mant',e:'📜',n:'Mantel de papel 1×1 m',f:'Caja 400 uds · blanco',ref:'MT-P100',p:29.90,s:[['Material','Papel 40 g'],['Medida','100×100 cm'],['Plegado','Cuartos'],['Uso','Un solo uso']]},
+ // Mantelería: precio y descripción pendientes (p:null → «Precio próximamente», no se puede pedir hasta que la empresa ponga precio)
+ {id:20,cat:'mant',e:'🧻',img:'img/rollo-mantel-blanco.webp',n:'Rollo mantel blanco 1 × 100 m',f:'Rollo · color blanco',ref:'MT-R100B',p:null,s:[]},
+ {id:21,cat:'mant',e:'📦',img:'img/mantel-30x40-eco.webp',n:'Mantel 30×40 eco natural',f:'Caja 1.000 uds',ref:'MT-3040E',p:null,s:[]},
+ {id:22,cat:'mant',e:'📦',img:'img/manteles-100x100.webp',n:'Manteles 100×100',f:'Caja',ref:'MT-100',p:null,s:[]},
+ {id:23,cat:'mant',e:'📦',img:'img/mantel-30x40-bon-profit.webp',n:'Mantel 30×40 Bon Profit',f:'Caja 1.000 uds · Ecolabel',ref:'MT-3040BP',p:null,s:[]},
+ {id:24,cat:'mant',e:'⬛',img:'img/rollo-mantel-spuntex-negro.webp',n:'Rollo mantel Spun-Tex negro',f:'Rollo · color negro',ref:'MT-SPXN',p:null,s:[]},
  {id:5,cat:'serv',e:'📃',n:'Servilleta papel 40×40 2 capas',f:'Caja 1.200 uds · blanca',ref:'SV-4012',p:24.90,s:[['Capas','2'],['Medida','40×40 cm'],['Plegado','1/4'],['Color','Blanca']]},
  {id:6,cat:'serv',e:'🍷',n:'Servilleta 33×33 punta-punta',f:'Caja 1.500 uds · burdeos',ref:'SV-3315',p:21.60,s:[['Capas','2'],['Medida','33×33 cm'],['Gofrado','Punta-punta'],['Color','Burdeos']]},
  {id:7,cat:'serv',e:'🗂️',n:'Servilleta zig-zag dispensador 17×17',f:'Caja 6.000 uds',ref:'SV-1760',p:19.80,o:22.50,s:[['Capas','1'],['Medida','17×17 cm'],['Plegado','Zig-zag'],['Uso','Servilletero de barra']]},
@@ -32,7 +34,7 @@ try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(functi
 // Pedidos de ejemplo del cliente de la demo (Bar La Lonja)
 var ORDERS=[
  {n:'SH-25841',d:'17 nov',st:'reparto',items:[[5,3],[13,1],[17,4],[12,2]]},
- {n:'SH-25602',d:'6 nov',st:'ok',items:[[1,8],[3,8],[6,2],[15,4],[16,1]]},
+ {n:'SH-25602',d:'6 nov',st:'ok',items:[[6,2],[8,3],[15,4],[16,1]]},
  {n:'SH-25377',d:'22 oct',st:'ok',items:[[9,4],[10,1],[11,1],[18,1],[19,1]]}
 ];
 window.SH_DATA={CATS:CATS,P:P,ORDERS:ORDERS};
