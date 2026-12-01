@@ -497,3 +497,15 @@ a.btn{text-decoration:none}
 .price.soon{font-size:15px;color:var(--ink)}
 .dart.has-img{display:block;height:220px}
 .dart.has-img img{width:100%;height:100%;object-fit:contain}
+
+/* Portada: logo de Nelmar sin fondo, integrado en un fondo propio de la web
+   (degradado claro de la marca, círculos suaves y trama de puntos; el azul del logo destaca encima) */
+.hero{background:
+   radial-gradient(circle at 12% 18%,rgba(30,58,160,.10) 0 90px,transparent 91px),
+   radial-gradient(circle at 92% 88%,rgba(43,168,162,.20) 0 130px,transparent 131px),
+   radial-gradient(rgba(18,59,57,.10) 1.2px,transparent 1.4px) 0 0/18px 18px,
+   linear-gradient(160deg,#FFFFFF 0%,#F2F8FF 45%,#E3F4F2 100%);
+  border:1.5px solid #CFE6E4;box-shadow:0 6px 24px rgba(18,59,57,.10);padding:22px 18px 20px}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#1E3AA0,#2BA8A2 60%,#FFD23F)}
+.hero-logo{position:relative;filter:drop-shadow(0 6px 14px rgba(30,58,160,.16))}
+.hero p{position:relative;margin-top:8px}
