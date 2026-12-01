@@ -510,18 +510,30 @@ a.btn{text-decoration:none}
 .hero-logo{position:relative;filter:drop-shadow(0 6px 14px rgba(30,58,160,.16))}
 .hero p{position:relative;margin-top:8px}
 
-/* Portada sin recuadro: el logo (recoloreado con la paleta) va directamente sobre el fondo de la web,
-   con sombra en relieve y un halo suave detrás */
-.hero{background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(43,168,162,.16),transparent 70%);border:0;box-shadow:none;border-radius:0;padding:6px 0 4px;overflow:visible}
-.hero::before{content:none}
-.hero-logo{filter:drop-shadow(1px 2px 0 rgba(255,255,255,.9)) drop-shadow(2px 4px 0 rgba(18,59,57,.18)) drop-shadow(0 14px 22px rgba(23,112,107,.25))}
-.hero p{color:#000}
-
-/* Logo de portada limpio: una sola sombra suave (sin sombras desplazadas que dupliquen el dibujo en móvil) */
-.hero{background:none}
-.hero-logo{filter:drop-shadow(0 1px 1.5px rgba(18,59,57,.35)) drop-shadow(0 8px 16px rgba(18,59,57,.18))}
-@media (max-width:719px){
-  .hero{padding:2px 0 0}
-  .hero-logo{width:104%;max-width:none;margin:0 -2%;filter:drop-shadow(0 1px 1px rgba(18,59,57,.35)) drop-shadow(0 5px 10px rgba(18,59,57,.16))}
-  .hero p{font-size:15px;-webkit-text-stroke:.4px #000;margin-top:4px}
+/* ===== Ajustes de diseño adaptable ===== */
+/* Tarjeta del comercial: en móvil el botón baja a su propia línea y el horario no se corta */
+.rep{flex-wrap:wrap}
+.rep div{min-width:0;flex:1 1 160px}
+@media (max-width:719px){.rep .btn{flex:1 1 100%}}
+/* Tableta (una sola columna): el logo de la portada no crece de más */
+@media (min-width:720px) and (max-width:899px){
+  .hero-logo{max-width:500px}
+  .hero p{font-size:17px}
+}
+/* Escritorio: la portada y las tarjetas de la derecha con la misma altura, sin huecos */
+@media (min-width:900px){
+  #v-inicio>.level{justify-content:center}
+}
+/* Móviles muy pequeños: algo menos de relleno en las tarjetas */
+@media (max-width:360px){
+  .hero{padding:16px 12px 16px}
+  .hero p{font-size:14px}
+  .pcard{gap:10px;padding:10px 10px 10px 12px}
+  .thumb{width:56px;height:56px;font-size:28px}
+}
+/* Carrito en móviles estrechos: el nombre usa todo el ancho y los botones + / − bajan debajo */
+@media (max-width:400px){
+  .lines li{flex-wrap:wrap}
+  .lines .nm{flex:1 1 calc(100% - 60px)}
+  .lines .step{margin-left:auto}
 }
