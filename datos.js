@@ -37,6 +37,7 @@ var P=[
  {id:46,cat:'celu',e:'📦',img:'img/servilletas-38x38-punta.webp',n:'Servilletas 38×38 punta-punta',f:'Caja 24 paquetes · blancas, natural o color',ref:'CL-SV3838',p:null,s:[]},
  {id:47,cat:'celu',e:'📦',img:'img/servilleta-17x17-miniservis.webp',n:'Servilleta 17×17 mini-servis eco natural',f:'Caja 140 paquetes',ref:'CL-MINI1717',p:null,s:[]},
  {id:48,cat:'celu',e:'📦',img:'img/higienico-zz-hz40200.webp',n:'Papel higiénico ZZ pasta',f:'Caja',ref:'HZ40200',p:null,s:[]},
+ {id:49,cat:'celu',e:'🧻',img:'img/rollo-pano-azul.webp',n:'Rollo de paño multiuso azul',f:'Rollo',ref:'CL-PANOAZ',p:null,s:[]},
  // Limpieza: precio y descripción pendientes
  {id:50,cat:'limp',e:'🧽',img:'img/salvaunas-fibra-verde.webp',n:'Salvauñas fibra verde Amapola',f:'Lote 6 uds · 14 × 7 × 4 cm',ref:'003456',p:null,s:[]},
  {id:51,cat:'limp',e:'🧹',img:'img/cepillo-barrer-pla.webp',n:'Cepillo de barrer PLA azul',f:'Unidad · sin palo',ref:'LP-CEPPLA',p:null,s:[]},
