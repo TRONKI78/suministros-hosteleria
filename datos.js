@@ -35,6 +35,11 @@ var P=[
  {id:40,cat:'celu',e:'🧻',img:'img/bobina-industrial-3000.webp',n:'Bobina industrial 3000 Práctiko',f:'Pack 2 bobinas · 100 % celulosa',ref:'CL-BOB3000',p:null,s:[]},
  {id:41,cat:'celu',e:'📦',img:'img/servilletas-kanguro-40x40.webp',n:'Servilletas 40×40 Kanguro punta-punta',f:'Caja 32 paquetes de 30 uds · blanca o color',ref:'CL-KANG4040',p:null,s:[]},
  {id:42,cat:'celu',e:'🧻',img:'img/bobina-suave-tissue-2.webp',n:'Bobina industrial Suave Tissue Práctiko',f:'Pack 2 bobinas',ref:'CL-BOBST2',p:null,s:[]},
+ {id:43,cat:'celu',e:'📦',img:'img/servilleta-30x30-cleanest.webp',n:'Servilleta 30×30 Cleanest',f:'Caja',ref:'CL-SV3030',p:null,s:[]},
+ {id:44,cat:'celu',e:'📦',img:'img/servilletas-kanguro-40x40-eco.webp',n:'Servilletas 40×40 Kanguro punta-punta eco natural',f:'Caja 32 paquetes de 30 uds · blanca o color',ref:'CL-KANG4040E',p:null,s:[]},
+ {id:45,cat:'celu',e:'📦',img:'img/servilleta-33x33-punta.webp',n:'Servilleta 33×33 punta-punta eco natural',f:'Caja 24 paquetes · blanca o color / 48 paquetes de 50 uds 2 hojas',ref:'CL-SV3333',p:null,s:[]},
+ {id:46,cat:'celu',e:'📦',img:'img/servilletas-38x38-punta.webp',n:'Servilletas 38×38 punta-punta',f:'Caja 24 paquetes · blancas, natural o color',ref:'CL-SV3838',p:null,s:[]},
+ {id:47,cat:'celu',e:'📦',img:'img/servilleta-17x17-miniservis.webp',n:'Servilleta 17×17 mini-servis eco natural',f:'Caja 140 paquetes',ref:'CL-MINI1717',p:null,s:[]},
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
