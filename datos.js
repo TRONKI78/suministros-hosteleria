@@ -3,7 +3,7 @@
 // (clave 'sh-catalogo') y se aplican encima de estos valores al cargar.
 (function(){
 var CATS=[
-  ['mant','Mantelería','🏁','#FDEBE5'],['serv','Servilletas','📃','#E8F6F5'],['desc','Desechables','🥡','#FFF4CC'],
+  ['mant','Mantelería','🏁','#FDEBE5'],['desc','Desechables','🥡','#FFF4CC'],
   ['limp','Limpieza','🧴','#E3F1FB'],['celu','Celulosa','🧻','#F1ECE0']];
 // o: precio anterior (oferta) · low: últimas unidades · s: ficha técnica
 var P=[
@@ -21,17 +21,14 @@ var P=[
  {id:14,cat:'limp',e:'🧴',n:'Desengrasante cocinas y planchas',f:'Garrafa 5 L',ref:'LP-DG5',p:14.90,o:16.90,s:[['Uso','Planchas y campanas'],['Formato','5 L'],['Dilución','1:10'],['Apto','Industria alimentaria']]},
  {id:15,cat:'limp',e:'🧪',n:'Lejía apta para alimentos',f:'Garrafa 5 L',ref:'LP-L5',p:3.20,s:[['Uso','Desinfección'],['Formato','5 L'],['Cloro activo','40 g/L'],['Apto','Agua de bebida']]},
  {id:16,cat:'limp',e:'🧼',n:'Gel de manos antibacteriano',f:'Garrafa 5 L',ref:'LP-GM5',p:9.80,s:[['Uso','Lavado de manos'],['Formato','5 L'],['pH','5,5'],['Aroma','Neutro']]},
- {id:17,cat:'celu',e:'🧻',n:'Bobina industrial 2 capas',f:'Pack 2 rollos',ref:'CL-B2',p:16.80,s:[['Capas','2'],['Pasta','Tisú'],['Peso rollo','2,2 kg'],['Uso','Cocina y barra']]},
- {id:18,cat:'celu',e:'🚻',n:'Papel higiénico jumbo',f:'Pack 12 rollos',ref:'CL-J12',p:21.40,s:[['Capas','2'],['Pasta','Reciclada'],['Longitud','150 m'],['Dispensador','Jumbo']]},
- {id:19,cat:'celu',e:'📦',n:'Toalla de manos plegada en Z',f:'Caja 3.800 uds',ref:'CL-Z38',p:26.90,low:3,s:[['Capas','2'],['Medida','24×21 cm'],['Plegado','Z'],['Color','Blanca']]}
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
 // Pedidos de ejemplo del cliente de la demo (Bar La Lonja)
 var ORDERS=[
- {n:'SH-25841',d:'17 nov',st:'reparto',items:[[9,3],[13,1],[17,4],[12,2]]},
- {n:'SH-25602',d:'6 nov',st:'ok',items:[[14,2],[18,3],[15,4],[16,1]]},
- {n:'SH-25377',d:'22 oct',st:'ok',items:[[9,4],[10,1],[11,1],[18,1],[19,1]]}
+ {n:'SH-25841',d:'17 nov',st:'reparto',items:[[9,3],[13,1],[11,4],[12,2]]},
+ {n:'SH-25602',d:'6 nov',st:'ok',items:[[14,2],[10,3],[15,4],[16,1]]},
+ {n:'SH-25377',d:'22 oct',st:'ok',items:[[9,4],[10,1],[11,1],[13,1]]}
 ];
 window.SH_DATA={CATS:CATS,P:P,ORDERS:ORDERS};
 })();

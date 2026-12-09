@@ -4,7 +4,7 @@ const IVA=0.21;
 const {CATS,P}=window.SH_DATA;
 const catBg=Object.fromEntries(CATS.map(c=>[c[0],c[3]]));
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const RANK=[[17,412],[13,377],[15,298],[9,251],[18,190]];
+const RANK=[[13,412],[15,377],[9,298],[12,251],[14,190]];
 const CLIENTE='Bar La Lonja';
 const SLOTS=[['Mañana','8–11 h'],['Mañana','11–14 h'],['Jueves','8–11 h']];
 let orders=window.SH_DATA.ORDERS.map(o=>({...o}));

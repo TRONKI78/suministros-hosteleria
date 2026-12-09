@@ -537,3 +537,8 @@ a.btn{text-decoration:none}
   .lines .nm{flex:1 1 calc(100% - 60px)}
   .lines .step{margin-left:auto}
 }
+
+/* Cuatro familias: rejilla de 2 × 2 en móvil y 4 en fila en tableta y ordenador */
+.cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cats>*,.cats>:nth-child(n+4),.cats>:last-child{grid-column:auto}
+@media (min-width:720px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
