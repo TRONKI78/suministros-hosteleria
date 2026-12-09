@@ -542,3 +542,7 @@ a.btn{text-decoration:none}
 .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cats>*,.cats>:nth-child(n+4),.cats>:last-child{grid-column:auto}
 @media (min-width:720px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Cinco familias: 2 columnas en móvil (la última a todo el ancho) y 5 en fila en tableta y ordenador */
+.cats>:last-child:nth-child(odd){grid-column:1/-1}
+@media (min-width:720px){.cats{grid-template-columns:repeat(5,minmax(0,1fr))}.cats>:last-child:nth-child(odd){grid-column:auto}}

@@ -4,7 +4,7 @@ const IVA=0.21;
 const {CATS,P}=window.SH_DATA;
 const catBg=Object.fromEntries(CATS.map(c=>[c[0],c[3]]));
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const RANK=[[13,412],[15,377],[9,298],[12,251],[14,190]];
+const RANK=[[9,412],[11,377],[12,298],[10,251]];
 const CLIENTE='Bar La Lonja';
 const SLOTS=[['Mañana','8–11 h'],['Mañana','11–14 h'],['Jueves','8–11 h']];
 let orders=window.SH_DATA.ORDERS.map(o=>({...o}));
@@ -37,13 +37,13 @@ function card(p){
 function renderList(){
   const t=q.trim().toLowerCase();
   const l=P.filter(p=>(cat==='todo'||p.cat===cat)&&(!t||(p.n+' '+p.f+' '+p.ref).toLowerCase().includes(t)));
-  $('#list').innerHTML=l.length?l.map(card).join(''):(q.trim()?`<div class="empty"><span class="emo">🤔</span>No hay productos con «${esc(q)}». Prueba con «mantel» o «lejía».</div>`:'<div class="empty"><span class="emo">📦</span>Esta familia todavía no tiene productos. Muy pronto los añadiremos.</div>');
+  $('#list').innerHTML=l.length?l.map(card).join(''):(q.trim()?`<div class="empty"><span class="emo">🤔</span>No hay productos con «${esc(q)}». Prueba con «mantel» o «fregona».</div>`:'<div class="empty"><span class="emo">📦</span>Esta familia todavía no tiene productos. Muy pronto los añadiremos.</div>');
 }
 function renderChips(){
   $('#chips').innerHTML=[['todo','Todo'],...CATS].map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
 }
 function renderHome(){
-  $('#flashP').textContent=eur(show(byId[14].p))+(iva?'':' + IVA');
+  $('#flashP').textContent=eur(show(byId[11].p))+(iva?'':' + IVA');
   $('#cats').innerHTML=CATS.map(([k,l,e,bg])=>`<button class="cat" data-gocat="${k}"><span class="emo" style="background:${bg}">${e}</span>${l}<small>${P.filter(p=>p.cat===k).length?P.filter(p=>p.cat===k).length+' productos':'Próximamente'}</small></button>`).join('');
   const medal=['👑','🥈','🥉'];
   $('#rank').innerHTML=RANK.map(([id,u],i)=>{const p=byId[id];return `<button class="ritem${i<3?' r'+(i+1):''}" data-open="${id}">

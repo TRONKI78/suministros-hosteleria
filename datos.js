@@ -4,7 +4,7 @@
 (function(){
 var CATS=[
   ['mant','Mantelería','🏁','#FDEBE5'],['desc','Desechables','🥡','#FFF4CC'],
-  ['limp','Limpieza','🧴','#E3F1FB'],['celu','Celulosa','🧻','#F1ECE0']];
+  ['limp','Limpieza','🧹','#E3F1FB'],['celu','Celulosa','🧻','#F1ECE0'],['quim','Químicos','🧪','#EEE8F8']];
 // o: precio anterior (oferta) · low: últimas unidades · s: ficha técnica
 var P=[
  // Mantelería: precio y descripción pendientes (p:null → «Precio próximamente», no se puede pedir hasta que la empresa ponga precio)
@@ -17,10 +17,6 @@ var P=[
  {id:10,cat:'desc',e:'☕',n:'Vaso de cartón café 8 oz',f:'Caja 1.000 uds',ref:'DS-V08',p:39.90,s:[['Material','Cartón'],['Capacidad','240 ml'],['Uso','Bebida caliente'],['Tapa','Se vende aparte']]},
  {id:11,cat:'desc',e:'🎞️',n:'Film transparente 300 m',f:'Rollo · ancho 30 cm',ref:'DS-F300',p:12.40,s:[['Material','PVC alimentario'],['Longitud','300 m'],['Ancho','30 cm'],['Caja','Con cortador']]},
  {id:12,cat:'desc',e:'🗑️',n:'Bolsa de basura 85×105',f:'Pack 10 rollos · negra',ref:'DS-B85',p:4.20,low:5,s:[['Material','Polietileno'],['Medida','85×105 cm'],['Galga','Industrial'],['Capacidad','100 L']]},
- {id:13,cat:'limp',e:'🫧',n:'Detergente lavavajillas máquina',f:'Garrafa 12 kg',ref:'LP-D12',p:28.50,s:[['Uso','Lavavajillas industrial'],['Formato','12 kg'],['Agua','Dura y blanda'],['Dosificación','Automática']]},
- {id:14,cat:'limp',e:'🧴',n:'Desengrasante cocinas y planchas',f:'Garrafa 5 L',ref:'LP-DG5',p:14.90,o:16.90,s:[['Uso','Planchas y campanas'],['Formato','5 L'],['Dilución','1:10'],['Apto','Industria alimentaria']]},
- {id:15,cat:'limp',e:'🧪',n:'Lejía apta para alimentos',f:'Garrafa 5 L',ref:'LP-L5',p:3.20,s:[['Uso','Desinfección'],['Formato','5 L'],['Cloro activo','40 g/L'],['Apto','Agua de bebida']]},
- {id:16,cat:'limp',e:'🧼',n:'Gel de manos antibacteriano',f:'Garrafa 5 L',ref:'LP-GM5',p:9.80,s:[['Uso','Lavado de manos'],['Formato','5 L'],['pH','5,5'],['Aroma','Neutro']]},
  // Celulosa: precio y descripción pendientes
  {id:30,cat:'celu',e:'🧻',img:'img/papel-suave-tissue-12.webp',n:'Papel Suave Tissue Práctiko',f:'Pack 12 rollos · 100 % celulosa',ref:'CL-ST12',p:null,s:[]},
  {id:31,cat:'celu',e:'📦',img:'img/servilletas-40x40-capas.webp',n:'Servilletas 40×40',f:'Caja · 48 pts. 2 capas / 36 pts. 3 capas',ref:'CL-SV4040',p:null,s:[]},
@@ -41,14 +37,26 @@ var P=[
  {id:46,cat:'celu',e:'📦',img:'img/servilletas-38x38-punta.webp',n:'Servilletas 38×38 punta-punta',f:'Caja 24 paquetes · blancas, natural o color',ref:'CL-SV3838',p:null,s:[]},
  {id:47,cat:'celu',e:'📦',img:'img/servilleta-17x17-miniservis.webp',n:'Servilleta 17×17 mini-servis eco natural',f:'Caja 140 paquetes',ref:'CL-MINI1717',p:null,s:[]},
  {id:48,cat:'celu',e:'📦',img:'img/higienico-zz-hz40200.webp',n:'Papel higiénico ZZ pasta',f:'Caja',ref:'HZ40200',p:null,s:[]},
+ // Limpieza: precio y descripción pendientes
+ {id:50,cat:'limp',e:'🧽',img:'img/salvaunas-fibra-verde.webp',n:'Salvauñas fibra verde Amapola',f:'Lote 6 uds · 14 × 7 × 4 cm',ref:'003456',p:null,s:[]},
+ {id:51,cat:'limp',e:'🧹',img:'img/cepillo-barrer-pla.webp',n:'Cepillo de barrer PLA azul',f:'Unidad · sin palo',ref:'LP-CEPPLA',p:null,s:[]},
+ {id:52,cat:'limp',e:'🧹',img:'img/recogedor-palo-pla.webp',n:'Recogedor con palo PLA azul',f:'Unidad',ref:'LP-RECPLA',p:null,s:[]},
+ {id:53,cat:'limp',e:'🧽',img:'img/pano-microfibra-teck.webp',n:'Paño microfibra azul Pamex Teck A',f:'Pack 12 uds · 38 × 40 cm',ref:'LP-TECKA',p:null,s:[]},
+ {id:54,cat:'limp',e:'🧹',img:'img/fregona-microfibra-pla.webp',n:'Fregona microfibra PLA',f:'Unidad',ref:'LP-FMICPLA',p:null,s:[]},
+ {id:55,cat:'limp',e:'🧽',img:'img/estropajo-acero-inox.webp',n:'Esponja estropajo acero inoxidable Nef-Pur',f:'Pack 6 uds · 14,95 × 14,9 cm',ref:'LP-ESTINOX',p:null,s:[]},
+ {id:56,cat:'limp',e:'🧹',img:'img/palo-aluminio-pla.webp',n:'Palo de aluminio PLA',f:'Unidad · rosca universal',ref:'LP-PALOPLA',p:null,s:[]},
+ {id:57,cat:'limp',e:'🧽',img:'img/rollo-estropajo-supra.webp',n:'Rollo estropajo fibra verde Supra Ressol',f:'Rollo 6 m',ref:'00496',p:null,s:[]},
+ {id:58,cat:'limp',e:'🧹',img:'img/fregona-masstak.webp',n:'Fregona Masstak antifúngica Pamex',f:'Unidad · microfibra tratada',ref:'LP-MASSTAK',p:null,s:[]},
+ {id:59,cat:'limp',e:'🧹',img:'img/fregona-algodon-pla.webp',n:'Fregona algodón PLA Profesional 10',f:'Unidad',ref:'LP-FALGPLA',p:null,s:[]},
+ {id:60,cat:'limp',e:'🧽',img:'img/bayetas-microfibra-5.webp',n:'Bayetas microfibra multiuso Net-Pur',f:'Pack 5 colores · 35 × 40 cm · 240 g/m²',ref:'UT0184000000',p:null,s:[]},
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
 // Pedidos de ejemplo del cliente de la demo (Bar La Lonja)
 var ORDERS=[
- {n:'SH-25841',d:'17 nov',st:'reparto',items:[[9,3],[13,1],[11,4],[12,2]]},
- {n:'SH-25602',d:'6 nov',st:'ok',items:[[14,2],[10,3],[15,4],[16,1]]},
- {n:'SH-25377',d:'22 oct',st:'ok',items:[[9,4],[10,1],[11,1],[13,1]]}
+ {n:'SH-25841',d:'17 nov',st:'reparto',items:[[9,3],[11,4],[12,2]]},
+ {n:'SH-25602',d:'6 nov',st:'ok',items:[[10,3],[12,4]]},
+ {n:'SH-25377',d:'22 oct',st:'ok',items:[[9,4],[10,1],[11,1]]}
 ];
 window.SH_DATA={CATS:CATS,P:P,ORDERS:ORDERS};
 })();

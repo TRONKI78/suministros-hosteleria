@@ -1,6 +1,6 @@
 # Nelmar · App de pedidos (demo)
 
-App móvil de pedidos de Nelmar, papel industrial y suministros para hostelería: mantelería, desechables, limpieza y celulosa.
+App móvil de pedidos de Nelmar, papel industrial y suministros para hostelería: mantelería, desechables, limpieza, celulosa y químicos.
 
 - `index.html`: app del cliente (bar o restaurante). Catálogo con fichas técnicas, carrito con franja de entrega, seguimiento y repetición de pedidos, cuenta con puntos. Precios con IVA incluido.
 - `admin.html`, `admin.css`, `admin.js`: panel de control de la empresa, protegido en el servidor.
