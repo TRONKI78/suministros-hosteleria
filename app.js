@@ -4,7 +4,7 @@ const IVA=0.21;
 const {CATS,P}=window.SH_DATA;
 const catBg=Object.fromEntries(CATS.map(c=>[c[0],c[3]]));
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const RANK=[[5,412],[13,377],[17,298],[6,251],[15,190]];
+const RANK=[[17,412],[13,377],[15,298],[9,251],[18,190]];
 const CLIENTE='Bar La Lonja';
 const SLOTS=[['Mañana','8–11 h'],['Mañana','11–14 h'],['Jueves','8–11 h']];
 let orders=window.SH_DATA.ORDERS.map(o=>({...o}));
@@ -37,14 +37,14 @@ function card(p){
 function renderList(){
   const t=q.trim().toLowerCase();
   const l=P.filter(p=>(cat==='todo'||p.cat===cat)&&(!t||(p.n+' '+p.f+' '+p.ref).toLowerCase().includes(t)));
-  $('#list').innerHTML=l.length?l.map(card).join(''):`<div class="empty"><span class="emo">🤔</span>No hay productos con «${esc(q)}». Prueba con «mantel» o «lejía».</div>`;
+  $('#list').innerHTML=l.length?l.map(card).join(''):(q.trim()?`<div class="empty"><span class="emo">🤔</span>No hay productos con «${esc(q)}». Prueba con «mantel» o «lejía».</div>`:'<div class="empty"><span class="emo">📦</span>Esta familia todavía no tiene productos. Muy pronto los añadiremos.</div>');
 }
 function renderChips(){
   $('#chips').innerHTML=[['todo','Todo'],...CATS].map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
 }
 function renderHome(){
-  $('#flashP').textContent=eur(show(byId[7].p))+(iva?'':' + IVA');
-  $('#cats').innerHTML=CATS.map(([k,l,e,bg])=>`<button class="cat" data-gocat="${k}"><span class="emo" style="background:${bg}">${e}</span>${l}<small>${P.filter(p=>p.cat===k).length} productos</small></button>`).join('');
+  $('#flashP').textContent=eur(show(byId[14].p))+(iva?'':' + IVA');
+  $('#cats').innerHTML=CATS.map(([k,l,e,bg])=>`<button class="cat" data-gocat="${k}"><span class="emo" style="background:${bg}">${e}</span>${l}<small>${P.filter(p=>p.cat===k).length?P.filter(p=>p.cat===k).length+' productos':'Próximamente'}</small></button>`).join('');
   const medal=['👑','🥈','🥉'];
   $('#rank').innerHTML=RANK.map(([id,u],i)=>{const p=byId[id];return `<button class="ritem${i<3?' r'+(i+1):''}" data-open="${id}">
     <span class="pos">${i===0?'<span class="crown">👑</span>':i<3?medal[i]:i+1}</span><span class="av">${p.e}</span>

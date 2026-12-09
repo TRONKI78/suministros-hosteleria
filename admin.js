@@ -14,10 +14,10 @@ const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 // Pedidos de hoy de otros clientes (ejemplo)
 const SEED=[
- {n:'SH-25850',cli:'Restaurante El Pinar',h:'08:42',st:'prep',slot:'Mañana 8–11 h',notes:'Dejar en cocina, entrada por la calle de atrás',items:[[5,4],[8,4],[14,2],[16,1]]},
- {n:'SH-25849',cli:'Cafetería Mercat',h:'08:15',st:'prep',slot:'Mañana 11–14 h',notes:'',items:[[7,3],[10,2],[17,2]]},
- {n:'SH-25846',cli:'Hotel Mar Blau',h:'07:58',st:'reparto',slot:'Hoy 8–11 h',notes:'Preguntar por Marta en recepción',items:[[5,6],[13,2],[18,4],[19,2]]},
- {n:'SH-25844',cli:'Bar Ca la Pepa',h:'07:31',st:'reparto',slot:'Hoy 8–11 h',notes:'',items:[[7,2],[6,2],[15,6]]},
+ {n:'SH-25850',cli:'Restaurante El Pinar',h:'08:42',st:'prep',slot:'Mañana 8–11 h',notes:'Dejar en cocina, entrada por la calle de atrás',items:[[17,4],[12,4],[14,2],[16,1]]},
+ {n:'SH-25849',cli:'Cafetería Mercat',h:'08:15',st:'prep',slot:'Mañana 11–14 h',notes:'',items:[[9,3],[10,2],[17,2]]},
+ {n:'SH-25846',cli:'Hotel Mar Blau',h:'07:58',st:'reparto',slot:'Hoy 8–11 h',notes:'Preguntar por Marta en recepción',items:[[11,6],[13,2],[18,4],[19,2]]},
+ {n:'SH-25844',cli:'Bar Ca la Pepa',h:'07:31',st:'reparto',slot:'Hoy 8–11 h',notes:'',items:[[16,2],[12,2],[15,6]]},
  {n:'SH-25843',cli:'Pizzería Nápoles',h:'07:05',st:'ok',slot:'Hoy 8–11 h',notes:'',items:[[9,6],[11,2],[12,3]]}
 ];
 // Compras del mes antes de hoy y ventas de los 6 días anteriores (ejemplo)
