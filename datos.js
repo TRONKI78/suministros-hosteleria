@@ -21,6 +21,20 @@ var P=[
  {id:14,cat:'limp',e:'🧴',n:'Desengrasante cocinas y planchas',f:'Garrafa 5 L',ref:'LP-DG5',p:14.90,o:16.90,s:[['Uso','Planchas y campanas'],['Formato','5 L'],['Dilución','1:10'],['Apto','Industria alimentaria']]},
  {id:15,cat:'limp',e:'🧪',n:'Lejía apta para alimentos',f:'Garrafa 5 L',ref:'LP-L5',p:3.20,s:[['Uso','Desinfección'],['Formato','5 L'],['Cloro activo','40 g/L'],['Apto','Agua de bebida']]},
  {id:16,cat:'limp',e:'🧼',n:'Gel de manos antibacteriano',f:'Garrafa 5 L',ref:'LP-GM5',p:9.80,s:[['Uso','Lavado de manos'],['Formato','5 L'],['pH','5,5'],['Aroma','Neutro']]},
+ // Celulosa: precio y descripción pendientes
+ {id:30,cat:'celu',e:'🧻',img:'img/papel-suave-tissue-12.webp',n:'Papel Suave Tissue Práctiko',f:'Pack 12 rollos · 100 % celulosa',ref:'CL-ST12',p:null,s:[]},
+ {id:31,cat:'celu',e:'📦',img:'img/servilletas-40x40-capas.webp',n:'Servilletas 40×40',f:'Caja · 48 pts. 2 capas / 36 pts. 3 capas',ref:'CL-SV4040',p:null,s:[]},
+ {id:32,cat:'celu',e:'📦',img:'img/miniservi-140.webp',n:'Servilleta Miniservi',f:'Caja 140 paquetes',ref:'CL-MINI140',p:null,s:[]},
+ {id:33,cat:'celu',e:'📦',img:'img/servilleta-20x20-pp-a.webp',n:'Servilleta 20×20 PP Murpapel eco-line',f:'Caja 30 paquetes de 100 h',ref:'CL-SV2020A',p:null,s:[]},
+ {id:34,cat:'celu',e:'🧻',img:'img/higienico-garbi-48.webp',n:'Papel higiénico Garbi',f:'Pack 48 rollos · 300 servicios',ref:'CL-GARBI48',p:null,s:[]},
+ {id:35,cat:'celu',e:'📦',img:'img/toallitas-tissue.webp',n:'Toallitas tissue laminado especial Práctiko',f:'Caja',ref:'CL-TOALL',p:null,s:[]},
+ {id:36,cat:'celu',e:'🧻',img:'img/higienico-smart-12.webp',n:'Papel higiénico Smart',f:'Pack 12 rollos · 2 capas',ref:'33104LMS',p:null,s:[]},
+ {id:37,cat:'celu',e:'📦',img:'img/servilleta-20x20-pp-b.webp',n:'Servilleta 20×20 PP Murpapel ecoline',f:'Caja 30 paquetes de 100 h',ref:'CL-SV2020B',p:null,s:[]},
+ {id:38,cat:'celu',e:'🧻',img:'img/bobina-secamanos-roo.webp',n:'Bobina secamanos mecha ROO Práctiko',f:'Pack 6 bobinas · 100 m',ref:'CL-ROO100',p:null,s:[]},
+ {id:39,cat:'celu',e:'🧻',img:'img/higienico-milmo-108.webp',n:'Papel higiénico Milmo',f:'Pack 108 rollos · 2 capas',ref:'CL-MILMO108',p:null,s:[]},
+ {id:40,cat:'celu',e:'🧻',img:'img/bobina-industrial-3000.webp',n:'Bobina industrial 3000 Práctiko',f:'Pack 2 bobinas · 100 % celulosa',ref:'CL-BOB3000',p:null,s:[]},
+ {id:41,cat:'celu',e:'📦',img:'img/servilletas-kanguro-40x40.webp',n:'Servilletas 40×40 Kanguro punta-punta',f:'Caja 32 paquetes de 30 uds · blanca o color',ref:'CL-KANG4040',p:null,s:[]},
+ {id:42,cat:'celu',e:'🧻',img:'img/bobina-suave-tissue-2.webp',n:'Bobina industrial Suave Tissue Práctiko',f:'Pack 2 bobinas',ref:'CL-BOBST2',p:null,s:[]},
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
