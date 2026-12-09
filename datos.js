@@ -40,6 +40,7 @@ var P=[
  {id:45,cat:'celu',e:'📦',img:'img/servilleta-33x33-punta.webp',n:'Servilleta 33×33 punta-punta eco natural',f:'Caja 24 paquetes · blanca o color / 48 paquetes de 50 uds 2 hojas',ref:'CL-SV3333',p:null,s:[]},
  {id:46,cat:'celu',e:'📦',img:'img/servilletas-38x38-punta.webp',n:'Servilletas 38×38 punta-punta',f:'Caja 24 paquetes · blancas, natural o color',ref:'CL-SV3838',p:null,s:[]},
  {id:47,cat:'celu',e:'📦',img:'img/servilleta-17x17-miniservis.webp',n:'Servilleta 17×17 mini-servis eco natural',f:'Caja 140 paquetes',ref:'CL-MINI1717',p:null,s:[]},
+ {id:48,cat:'celu',e:'📦',img:'img/higienico-zz-hz40200.webp',n:'Papel higiénico ZZ pasta',f:'Caja',ref:'HZ40200',p:null,s:[]},
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
