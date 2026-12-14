@@ -82,7 +82,8 @@ var P=[
  // Desechables (agrupados: vasos, tapas, envases, bolsas alimentarias, bolsas de asa, bolsas de basura). Precio pendiente
  {id:120,cat:'desc',e:'☕',img:'img/vaso-papel-4oz.webp',n:'Vaso de papel Standard 4 oz',f:'Paquete 50 uds',ref:'GVASCP080Z',p:null,s:[]},
  {id:121,cat:'desc',e:'☕',img:'img/vaso-papel-8oz.webp',n:'Vaso de papel Standard 8 oz',f:'Paquete 50 uds',ref:'CSM-008007',p:null,s:[]},
- {id:122,cat:'desc',e:'☕',img:'img/vaso-papel-vending.webp',n:'Vaso de papel vending 7 oz y 4 oz',f:'Paquete 50 uds · 200 ml / 100 ml',ref:'MNAC200PS',p:null,s:[]},
+ {id:122,cat:'desc',e:'☕',img:'img/vaso-papel-vending.webp',n:'Vaso de papel vending 7 oz',f:'Paquete 50 uds · 200 ml',ref:'MNAC200PS',p:null,s:[]},
+ {id:138,cat:'desc',e:'☕',img:'img/vaso-papel-vending.webp',n:'Vaso de papel vending 4 oz',f:'Paquete 50 uds · 100 ml',ref:'MNAC100PS-V',p:null,s:[]},
  {id:123,cat:'desc',e:'⚪',img:'img/tapa-travel-70.webp',n:'Tapa travel blanca económica Ø 70 mm',f:'Paquete 100 uds',ref:'MNAC100PS',p:null,s:[]},
  {id:124,cat:'desc',e:'⚪',img:'img/tapa-travel-ps-80.webp',n:'Tapa travel PS blanca económica Ø 80 mm',f:'Paquete 100 uds',ref:'DS-TAPA80',p:null,s:[]},
  {id:125,cat:'desc',e:'⚪',img:'img/tapas-blancas-vaso.webp',n:'Tapas blancas para vaso',f:'Paquete',ref:'DS-TAPAS',p:null,s:[]},
