@@ -71,6 +71,8 @@ var P=[
  {id:87,cat:'quim',e:'🧪',img:'img/briliant-abrillantador.webp',n:'Abrillantador lavavajillas aguas duras Briliant',f:'Garrafa 5 L',ref:'QU-BRILIANT',p:null,s:[]},
  {id:88,cat:'quim',e:'🧪',img:'img/fairy-professional.webp',n:'Lavavajillas Fairy Professional Regular',f:'Garrafa 5 L',ref:'QU-FAIRY',p:null,s:[]},
  {id:89,cat:'quim',e:'🌸',img:'img/ambientador-pa031.webp',n:'Ambientador manzana',f:'Garrafa 5 L',ref:'PA031',p:null,s:[]},
+ {id:90,cat:'quim',e:'🧪',img:'img/dermak-vajillas-automaticas.webp',n:'Detergente vajillas automáticas aguas duras Dermak',f:'Garrafa 6 kg',ref:'QU-DERMAK',p:null,s:[]},
+ {id:91,cat:'quim',e:'🧴',img:'img/jabon-manos-chicle.webp',n:'Jabón de manos chicle',f:'Garrafa 5 L',ref:'QU-JABCHI',p:null,s:[]},
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
