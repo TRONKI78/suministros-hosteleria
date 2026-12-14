@@ -4,7 +4,7 @@ const IVA=0.21;
 const {CATS,P}=window.SH_DATA;
 const catBg=Object.fromEntries(CATS.map(c=>[c[0],c[3]]));
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const RANK=[[9,412],[11,377],[12,298],[10,251]];
+const RANK=[[34,412],[40,377],[88,298],[79,251],[41,190]];
 const CLIENTE='Bar La Lonja';
 const SLOTS=[['Mañana','8–11 h'],['Mañana','11–14 h'],['Jueves','8–11 h']];
 let orders=window.SH_DATA.ORDERS.map(o=>({...o}));
@@ -15,7 +15,8 @@ let cart={}, cat='todo', q='', iva=true, slot=0, points=1840;
 try{const s=JSON.parse(localStorage.getItem('sh-pedidos')||'{}');cart=s.cart||{};iva=s.ivaIncl!==undefined?!!s.ivaIncl:true;if(s.points)points=s.points;if(s.orders)orders=s.orders}catch(e){}
 const save=()=>{try{localStorage.setItem('sh-pedidos',JSON.stringify({cart,ivaIncl:iva,points,orders}))}catch(e){}};
 const show=v=>iva?v*(1+IVA):v;
-const sumItems=it=>it.reduce((s,[id,n])=>s+((byId[id]&&byId[id].p)||0)*n,0);
+const sumItems=(it,pr)=>it.reduce((s,[id,n])=>s+((pr&&pr[id]!=null?pr[id]:byId[id]&&byId[id].p)||0)*n,0);
+const FLASH=null; // producto de la oferta flash (id); null = sin oferta, la tarjeta se oculta
 const sinPrecio=p=>p.p==null;
 // Limpia del carrito y de los pedidos guardados productos que ya no existen en el catálogo
 Object.keys(cart).forEach(id=>{if(!byId[id]||sinPrecio(byId[id]))delete cart[id]});
@@ -43,7 +44,8 @@ function renderChips(){
   $('#chips').innerHTML=[['todo','Todo'],...CATS].map(([k,l])=>`<button class="chip" data-cat="${k}" aria-pressed="${k===cat}">${l}</button>`).join('');
 }
 function renderHome(){
-  $('#flashP').textContent=eur(show(byId[11].p))+(iva?'':' + IVA');
+  const fp=FLASH&&byId[FLASH]; $('#flash').hidden=!(fp&&fp.p!=null);
+  if(fp&&fp.p!=null) $('#flashP').textContent=eur(show(fp.p))+(iva?'':' + IVA');
   $('#cats').innerHTML=CATS.map(([k,l,e,bg])=>`<button class="cat" data-gocat="${k}"><span class="emo" style="background:${bg}">${e}</span>${l}<small>${P.filter(p=>p.cat===k).length?P.filter(p=>p.cat===k).length+' productos':'Próximamente'}</small></button>`).join('');
   const medal=['👑','🥈','🥉'];
   $('#rank').innerHTML=RANK.map(([id,u],i)=>{const p=byId[id];return `<button class="ritem${i<3?' r'+(i+1):''}" data-open="${id}">
@@ -58,7 +60,7 @@ function renderHome(){
 }
 const ST={reparto:['🚚 En reparto','sky'],prep:['📦 Preparando','gold'],ok:['✔ Entregado','ok']};
 function renderOrders(){
-  $('#orders').innerHTML=orders.map((o,i)=>{const [lbl,c]=ST[o.st], base=sumItems(o.items), u=o.items.reduce((s,[,n])=>s+n,0);
+  $('#orders').innerHTML=orders.map((o,i)=>{const [lbl,c]=ST[o.st], base=sumItems(o.items,o.precios), u=o.items.reduce((s,[,n])=>s+n,0);
     const step=o.st==='prep'?1:o.st==='reparto'?3:4;
     return `<div class="ocard${o.st!=='ok'?' live':''}"><div class="ohead"><b>${o.n}</b><span class="pill ${c}">${lbl}</span></div>
     ${o.st!=='ok'?`<div class="track">${['Recibido','Preparado','En ruta','Entregado'].map((s,k)=>`<div class="${k<step?'done':''}"><i></i>${s}</div>`).join('')}</div>`:''}
@@ -117,7 +119,7 @@ document.addEventListener('click',e=>{
   else if(d.open){detId=+d.open;renderDetail(detId);sheet('#detSheet')}
   else if(d.slot!==undefined){slot=+d.slot;renderCart()}
   else if(d.fact!==undefined) window.SH_FACTURA.abrir(orders[+d.fact],CLIENTE);
-  else if(d.repeat!==undefined){orders[+d.repeat].items.forEach(([id,n])=>{if(byId[id]&&!byId[id].out&&!sinPrecio(byId[id]))cart[id]=(cart[id]||0)+n});save();renderAll();sheet('#cartSheet');toast('🔁 Pedido cargado: ajusta cantidades')}
+  else if(d.repeat!==undefined){let k=0;orders[+d.repeat].items.forEach(([id,n])=>{if(byId[id]&&!byId[id].out&&!sinPrecio(byId[id])){cart[id]=(cart[id]||0)+n;k++}});if(!k){toast('Estos productos todavía no tienen precio');return}save();renderAll();sheet('#cartSheet');toast('🔁 Pedido cargado: ajusta cantidades')}
   else if(b.hasAttribute('data-close')) sheet(null);
 });
 $('#cartBtn').onclick=()=>sheet('#cartSheet');

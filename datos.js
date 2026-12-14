@@ -13,10 +13,6 @@ var P=[
  {id:22,cat:'mant',e:'📦',img:'img/manteles-100x100.webp',n:'Manteles 100×100',f:'Caja',ref:'MT-100',p:null,s:[]},
  {id:23,cat:'mant',e:'📦',img:'img/mantel-30x40-bon-profit.webp',n:'Mantel 30×40 Bon Profit',f:'Caja 1.000 uds · Ecolabel',ref:'MT-3040BP',p:null,s:[]},
  {id:24,cat:'mant',e:'⬛',img:'img/rollo-mantel-spuntex-negro.webp',n:'Rollo mantel Spun-Tex negro',f:'Rollo · color negro',ref:'MT-SPXN',p:null,s:[]},
- {id:9,cat:'desc',e:'🥡',n:'Envase take-away kraft 750 ml',f:'Pack 50 uds · con tapa',ref:'DS-0750',p:13.90,s:[['Material','Cartón kraft'],['Capacidad','750 ml'],['Microondas','Sí'],['Compostable','Sí']]},
- {id:10,cat:'desc',e:'☕',n:'Vaso de cartón café 8 oz',f:'Caja 1.000 uds',ref:'DS-V08',p:39.90,s:[['Material','Cartón'],['Capacidad','240 ml'],['Uso','Bebida caliente'],['Tapa','Se vende aparte']]},
- {id:11,cat:'desc',e:'🎞️',n:'Film transparente 300 m',f:'Rollo · ancho 30 cm',ref:'DS-F300',p:12.40,s:[['Material','PVC alimentario'],['Longitud','300 m'],['Ancho','30 cm'],['Caja','Con cortador']]},
- {id:12,cat:'desc',e:'🗑️',n:'Bolsa de basura 85×105',f:'Pack 10 rollos · negra',ref:'DS-B85',p:4.20,low:5,s:[['Material','Polietileno'],['Medida','85×105 cm'],['Galga','Industrial'],['Capacidad','100 L']]},
  // Celulosa: precio y descripción pendientes
  {id:30,cat:'celu',e:'🧻',img:'img/papel-suave-tissue-12.webp',n:'Papel Suave Tissue Práctiko',f:'Pack 12 rollos · 100 % celulosa',ref:'CL-ST12',p:null,s:[]},
  {id:31,cat:'celu',e:'📦',img:'img/servilletas-40x40-capas.webp',n:'Servilletas 40×40',f:'Caja · 48 pts. 2 capas / 36 pts. 3 capas',ref:'CL-SV4040',p:null,s:[]},
@@ -87,10 +83,14 @@ var P=[
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
 // Pedidos de ejemplo del cliente de la demo (Bar La Lonja)
+// Precios de ejemplo (sin IVA) con los que se hicieron estos pedidos de demostración
+var PRECIOS_DEMO={34:22.50,40:18.90,88:21.40,79:9.60,41:31.80,78:7.90,107:19.20,101:16.80,57:6.40,59:3.90};
+function pd(it){var o={};it.forEach(function(x){o[x[0]]=PRECIOS_DEMO[x[0]]});return o}
 var ORDERS=[
- {n:'SH-25841',d:'17 nov',st:'reparto',items:[[9,3],[11,4],[12,2]]},
- {n:'SH-25602',d:'6 nov',st:'ok',items:[[10,3],[12,4]]},
- {n:'SH-25377',d:'22 oct',st:'ok',items:[[9,4],[10,1],[11,1]]}
+ {n:'SH-25841',d:'17 nov',st:'reparto',items:[[34,2],[40,3],[88,1]]},
+ {n:'SH-25602',d:'6 nov',st:'ok',items:[[79,2],[41,1],[57,4]]},
+ {n:'SH-25377',d:'22 oct',st:'ok',items:[[107,2],[101,1],[78,3]]}
 ];
-window.SH_DATA={CATS:CATS,P:P,ORDERS:ORDERS};
+ORDERS.forEach(function(o){o.precios=pd(o.items)});
+window.SH_DATA={CATS:CATS,P:P,ORDERS:ORDERS,PRECIOS_DEMO:PRECIOS_DEMO};
 })();

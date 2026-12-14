@@ -13,12 +13,13 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}cat
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 // Pedidos de hoy de otros clientes (ejemplo)
+const pd=it=>Object.fromEntries(it.map(([id])=>[id,window.SH_DATA.PRECIOS_DEMO[id]]));
 const SEED=[
- {n:'SH-25850',cli:'Restaurante El Pinar',h:'08:42',st:'prep',slot:'Mañana 8–11 h',notes:'Dejar en cocina, entrada por la calle de atrás',items:[[11,4],[12,4],[9,2]]},
- {n:'SH-25849',cli:'Cafetería Mercat',h:'08:15',st:'prep',slot:'Mañana 11–14 h',notes:'',items:[[9,3],[10,2]]},
- {n:'SH-25846',cli:'Hotel Mar Blau',h:'07:58',st:'reparto',slot:'Hoy 8–11 h',notes:'Preguntar por Marta en recepción',items:[[11,6],[12,2]]},
- {n:'SH-25844',cli:'Bar Ca la Pepa',h:'07:31',st:'reparto',slot:'Hoy 8–11 h',notes:'',items:[[10,2],[12,2],[9,6]]},
- {n:'SH-25843',cli:'Pizzería Nápoles',h:'07:05',st:'ok',slot:'Hoy 8–11 h',notes:'',items:[[9,6],[11,2],[12,3]]}
+ {n:'SH-25850',cli:'Restaurante El Pinar',h:'08:42',st:'prep',slot:'Mañana 8–11 h',notes:'Dejar en cocina, entrada por la calle de atrás',items:[[34,4],[88,2],[78,2]],precios:pd([[34,4],[88,2],[78,2]])},
+ {n:'SH-25849',cli:'Cafetería Mercat',h:'08:15',st:'prep',slot:'Mañana 11–14 h',notes:'',items:[[40,3],[57,2]],precios:pd([[40,3],[57,2]])},
+ {n:'SH-25846',cli:'Hotel Mar Blau',h:'07:58',st:'reparto',slot:'Hoy 8–11 h',notes:'Preguntar por Marta en recepción',items:[[34,6],[41,2],[79,2]],precios:pd([[34,6],[41,2],[79,2]])},
+ {n:'SH-25844',cli:'Bar Ca la Pepa',h:'07:31',st:'reparto',slot:'Hoy 8–11 h',notes:'',items:[[107,2],[101,2],[59,6]],precios:pd([[107,2],[101,2],[59,6]])},
+ {n:'SH-25843',cli:'Pizzería Nápoles',h:'07:05',st:'ok',slot:'Hoy 8–11 h',notes:'',items:[[88,1],[40,2],[79,3]],precios:pd([[88,1],[40,2],[79,3]])}
 ];
 // Compras del mes antes de hoy y ventas de los 6 días anteriores (ejemplo)
 const CLIENTES=[['Hotel Mar Blau','Malvarrosa',1840.50,9],['Restaurante El Pinar','Benimaclet',1265.20,7],['Bar La Lonja','Ciutat Vella',980.30,6],
@@ -26,9 +27,9 @@ const CLIENTES=[['Hotel Mar Blau','Malvarrosa',1840.50,9],['Restaurante El Pinar
 const SEMANA=[812.40,1043.90,756.20,1189.70,968.30,1102.50];
 
 let adminSt=load('sh-admin',{}), filtro='todos', oq='', pq='';
-const base=it=>it.reduce((s,[id,n])=>s+((byId[id]&&byId[id].p)||0)*n,0);
+const base=(it,pr)=>it.reduce((s,[id,n])=>s+((pr&&pr[id]!=null?pr[id]:byId[id]&&byId[id].p)||0)*n,0);
 const foto=p=>p.img?`<img src="${p.img}" alt="">`:p.e;
-const total=it=>base(it)*(1+IVA);
+const total=(it,pr)=>base(it,pr)*(1+IVA);
 const units=it=>it.reduce((s,[,n])=>s+n,0);
 
 // Junta los pedidos de ejemplo con los que ha hecho el cliente de la demo en su app
@@ -54,13 +55,13 @@ function orderRows(list,{compact}={}){
   list.map(o=>{const [lbl,c]=ST[o.st], nx=NEXT[o.st], isNew=o.src==='cli'&&o.hoy&&o.st==='prep';
     return `<tr><td data-l="Pedido"><b class="mono">${esc(o.n)}</b>${isNew?' <span class="tag-st new">Nuevo</span>':''}</td>
     <td data-l="Cliente"><b>${esc(o.cli)}</b>${!compact&&o.notes?`<small>Nota: ${esc(o.notes)}</small>`:''}${!compact?`<small>Entrega: ${esc(o.slot)}</small>`:''}</td>
-    <td data-l="Hora">${esc(o.h)}</td><td data-l="Artículos" class="r">${units(o.items)}</td><td data-l="Total" class="r"><b>${eur(total(o.items))}</b></td>
+    <td data-l="Hora">${esc(o.h)}</td><td data-l="Artículos" class="r">${units(o.items)}</td><td data-l="Total" class="r"><b>${eur(total(o.items,o.precios))}</b></td>
     <td data-l="Estado"><span class="tag-st ${c}"><i></i>${lbl}</span></td>
     <td class="r acts"><button class="btn btn-ghost sm" data-fact="${esc(o.n)}">Factura</button>${nx?`<button class="btn btn-primary sm" data-st="${nx[0]}" data-n="${esc(o.n)}">${nx[1]}</button>`:''}</td></tr>`}).join('')+'</tbody>';
 }
 
 function renderHoy(){
-  const all=allOrders(), hoy=all.filter(o=>o.hoy), v=hoy.reduce((s,o)=>s+total(o.items),0);
+  const all=allOrders(), hoy=all.filter(o=>o.hoy), v=hoy.reduce((s,o)=>s+total(o.items,o.precios),0);
   const prep=all.filter(o=>o.st==='prep').length, ruta=all.filter(o=>o.st==='reparto').length, ayer=SEMANA[SEMANA.length-1];
   $('#kVentas').textContent=eur(v);
   const d=(v-ayer)/ayer*100; $('#kDelta').textContent=(d>=0?'+':'')+d.toFixed(1).replace('.',',')+' % vs ayer';
@@ -116,7 +117,7 @@ function renderProductos(){
 function saveCat(){const o={};P.forEach(p=>{const chg=p.p!=null&&(ORIG[p.id]==null||Math.abs(p.p-ORIG[p.id])>.001);if(chg||p.out)o[p.id]={p:chg?p.p:null,out:!!p.out}});store('sh-catalogo',o)}
 function renderClientes(){
   const hoy=allOrders().filter(o=>o.hoy), add={};
-  hoy.forEach(o=>add[o.cli]=(add[o.cli]||0)+total(o.items));
+  hoy.forEach(o=>add[o.cli]=(add[o.cli]||0)+total(o.items,o.precios));
   const l=CLIENTES.map(([n,z,t,k])=>({n,z,t:t+(add[n]||0),k:k+hoy.filter(o=>o.cli===n).length,hoy:!!add[n]})).sort((a,b)=>b.t-a.t);
   const lvl=i=>i===0?['Oro','gold']:i<3?['Plata','neutral']:['Bronce','bronze'];
   $('#ctbl').innerHTML=`<thead><tr><th>#</th><th>Cliente</th><th>Zona</th><th class="r">Pedidos</th><th class="r">Compras del mes</th><th>Nivel</th></tr></thead><tbody>`+
