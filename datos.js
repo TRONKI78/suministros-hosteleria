@@ -50,6 +50,27 @@ var P=[
  {id:58,cat:'limp',e:'🧹',img:'img/fregona-masstak.webp',n:'Fregona Masstak antifúngica Pamex',f:'Unidad · microfibra tratada',ref:'LP-MASSTAK',p:null,s:[]},
  {id:59,cat:'limp',e:'🧹',img:'img/fregona-algodon-pla.webp',n:'Fregona algodón PLA Profesional 10',f:'Unidad',ref:'LP-FALGPLA',p:null,s:[]},
  {id:60,cat:'limp',e:'🧽',img:'img/bayetas-microfibra-5.webp',n:'Bayetas microfibra multiuso Net-Pur',f:'Pack 5 colores · 35 × 40 cm · 240 g/m²',ref:'UT0184000000',p:null,s:[]},
+ // Químicos: precio y descripción pendientes
+ {id:70,cat:'quim',e:'🪰',img:'img/insecticida-yuki.webp',n:'Insecticida Yuki Matón doble acción',f:'Aerosol · insectos voladores · limón',ref:'QU-YUKI',p:null,s:[]},
+ {id:71,cat:'quim',e:'🧪',img:'img/gel-anticalcareo-lb002.webp',n:'Gel anticalcáreo de baños',f:'Garrafa 5 L',ref:'LB002',p:null,s:[]},
+ {id:72,cat:'quim',e:'🧪',img:'img/lavavajillas-manual-lvm.webp',n:'Lavavajillas manual LVM Jovial',f:'Garrafa 5 L',ref:'QU-LVM5',p:null,s:[]},
+ {id:73,cat:'quim',e:'🧪',img:'img/brissol-10-cristales.webp',n:'Limpiacristales bioalcohol Brissol 10',f:'Garrafa 5 L',ref:'QU-BRISSOL',p:null,s:[]},
+ {id:74,cat:'quim',e:'🧪',img:'img/kenex-pl-planchas.webp',n:'Desengrasante planchas Kenex PL Eco-P',f:'Garrafa 5 L',ref:'QU-KENEXPL',p:null,s:[]},
+ {id:75,cat:'quim',e:'🧪',img:'img/detergente-lejia-elche.webp',n:'Detergente con lejía El Ché',f:'Botella 2 L',ref:'QU-DETLEJ2',p:null,s:[]},
+ {id:76,cat:'quim',e:'🧴',img:'img/nacar-d-jabon-manos.webp',n:'Jabón de manos blanco Nacar-D',f:'Garrafa 5 L',ref:'QU-NACARD',p:null,s:[]},
+ {id:77,cat:'quim',e:'🧪',img:'img/nettion-manzana.webp',n:'Limpiador general neutro Nettion manzana',f:'Garrafa 5 L',ref:'QU-NETTION',p:null,s:[]},
+ {id:78,cat:'quim',e:'🧪',img:'img/brillasuelos-codina.webp',n:'Brillasuelos Codina lavanda',f:'Garrafa 5 L',ref:'QU-BRILLAS',p:null,s:[]},
+ {id:79,cat:'quim',e:'📦',img:'img/lejia-3x5.webp',n:'Lejía total desinfección',f:'Caja 3 × 5 L',ref:'QU-LEJ3X5',p:null,s:[]},
+ {id:80,cat:'quim',e:'🧪',img:'img/defort-desincrustante.webp',n:'Desincrustante enérgico Defort Eco-P',f:'Garrafa 5 L',ref:'QU-DEFORT',p:null,s:[]},
+ {id:81,cat:'quim',e:'🧪',img:'img/kenex-desengrasante.webp',n:'Desengrasante general Kenex Eco-P',f:'Garrafa 5 L',ref:'QU-KENEX',p:null,s:[]},
+ {id:82,cat:'quim',e:'🧪',img:'img/pasion-fregasuelos.webp',n:'Fregasuelos Pasión',f:'Garrafa 5 L',ref:'QU-PASION',p:null,s:[]},
+ {id:83,cat:'quim',e:'🧪',img:'img/bacteriol-desinfectante.webp',n:'Desinfectante multiusos Bacteriol sin lejía',f:'Garrafa 5 L',ref:'QU-BACTER',p:null,s:[]},
+ {id:84,cat:'quim',e:'🧪',img:'img/limpiador-limon.webp',n:'Fregasuelos neutro limón',f:'Garrafa 5 L',ref:'QU-LIMON',p:null,s:[]},
+ {id:85,cat:'quim',e:'🧪',img:'img/amoniaco-elche.webp',n:'Amoniaco normal El Ché',f:'Botella 2 L',ref:'QU-AMON2',p:null,s:[]},
+ {id:86,cat:'quim',e:'🧪',img:'img/nico-lavavajillas.webp',n:'Lavavajillas manual ultra concentrado Nico',f:'Garrafa 5 L',ref:'QU-NICO',p:null,s:[]},
+ {id:87,cat:'quim',e:'🧪',img:'img/briliant-abrillantador.webp',n:'Abrillantador lavavajillas aguas duras Briliant',f:'Garrafa 5 L',ref:'QU-BRILIANT',p:null,s:[]},
+ {id:88,cat:'quim',e:'🧪',img:'img/fairy-professional.webp',n:'Lavavajillas Fairy Professional Regular',f:'Garrafa 5 L',ref:'QU-FAIRY',p:null,s:[]},
+ {id:89,cat:'quim',e:'🌸',img:'img/ambientador-pa031.webp',n:'Ambientador manzana',f:'Garrafa 5 L',ref:'PA031',p:null,s:[]},
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
