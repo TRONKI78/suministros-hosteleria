@@ -79,6 +79,25 @@ var P=[
  {id:106,cat:'cris',e:'🥃',img:'img/vaso-saboya-11.webp',n:'Vaso Saboya 11 cl Bormioli Rocco',f:'Caja 6 uds · vidrio templado',ref:'CR-SABOYA11',p:null,s:[]},
  {id:107,cat:'cris',e:'🍸',img:'img/copa-ibiza-63.webp',n:'Copa combinado Ibiza 63 cl Premium Glass',f:'Caja 6 uds',ref:'MPPPG210601',p:null,s:[]},
  {id:108,cat:'cris',e:'🍷',img:'img/copa-sumiller-42.webp',n:'Copa Sumiller 42 cl Vintia',f:'Caja 6 uds',ref:'CR-SUMIL42',p:null,s:[]},
+ // Desechables (agrupados: vasos, tapas, envases, bolsas alimentarias, bolsas de asa, bolsas de basura). Precio pendiente
+ {id:120,cat:'desc',e:'☕',img:'img/vaso-papel-4oz.webp',n:'Vaso de papel Standard 4 oz',f:'Paquete 50 uds',ref:'GVASCP080Z',p:null,s:[]},
+ {id:121,cat:'desc',e:'☕',img:'img/vaso-papel-8oz.webp',n:'Vaso de papel Standard 8 oz',f:'Paquete 50 uds',ref:'CSM-008007',p:null,s:[]},
+ {id:122,cat:'desc',e:'☕',img:'img/vaso-papel-vending.webp',n:'Vaso de papel vending 7 oz y 4 oz',f:'Paquete 50 uds · 200 ml / 100 ml',ref:'MNAC200PS',p:null,s:[]},
+ {id:123,cat:'desc',e:'⚪',img:'img/tapa-travel-70.webp',n:'Tapa travel blanca económica Ø 70 mm',f:'Paquete 100 uds',ref:'MNAC100PS',p:null,s:[]},
+ {id:124,cat:'desc',e:'⚪',img:'img/tapa-travel-ps-80.webp',n:'Tapa travel PS blanca económica Ø 80 mm',f:'Paquete 100 uds',ref:'DS-TAPA80',p:null,s:[]},
+ {id:125,cat:'desc',e:'⚪',img:'img/tapas-blancas-vaso.webp',n:'Tapas blancas para vaso',f:'Paquete',ref:'DS-TAPAS',p:null,s:[]},
+ {id:126,cat:'desc',e:'🥡',img:'img/envase-ovalado-500.webp',n:'Envase ovalado tapa bisagra PP 500 cc',f:'Paquete 50 uds',ref:'PPFOV000107',p:null,s:[]},
+ {id:127,cat:'desc',e:'🥡',img:'img/envase-ovalado-750.webp',n:'Envase ovalado tapa bisagra PP 750 cc',f:'Paquete 50 uds',ref:'EP98000109',p:null,s:[]},
+ {id:128,cat:'desc',e:'🛍️',img:'img/bolsa-alimentaria-15x30.webp',n:'Bolsa alimentaria Adeplast 15×30 / 15×35 cm',f:'Paquete',ref:'DS-ADE1530',p:null,s:[]},
+ {id:129,cat:'desc',e:'🛍️',img:'img/bolsa-alimentaria-27x35.webp',n:'Bolsa alimentaria Adeplast 27×35 cm',f:'Paquete',ref:'DS-ADE2735',p:null,s:[]},
+ {id:130,cat:'desc',e:'🛍️',img:'img/bolsa-asa-30x40.webp',n:'Bolsa asa blanca Nevaplast 30×40',f:'Paquete 1 kg',ref:'DS-NEVA3040',p:null,s:[]},
+ {id:131,cat:'desc',e:'🛍️',img:'img/bolsa-camiseta-50x70.webp',n:'Bolsa camiseta block blanca reciclada 50×70 cm',f:'Paquete 1 kg',ref:'DS-CAM5070',p:null,s:[]},
+ {id:132,cat:'desc',e:'🛍️',img:'img/bolsa-domestica-50x70.webp',n:'Bolsa doméstica block blanca reciclada resistente 50×70 cm',f:'Paquete 1 kg',ref:'DS-DOM5070',p:null,s:[]},
+ {id:133,cat:'desc',e:'🛍️',img:'img/bolsa-kraft-asa.webp',n:'Bolsa kraft asa plana 28×17×28',f:'Paquete 50 uds',ref:'DS-KRAFT',p:null,s:[]},
+ {id:134,cat:'desc',e:'🗑️',img:'img/bolsa-basura-ite-10l.webp',n:'Bolsas de basura Ite 10 L · 39×40 cm',f:'Rollo 30 uds',ref:'DS-ITE10',p:null,s:[]},
+ {id:135,cat:'desc',e:'🗑️',img:'img/bolsa-basura-binbag-30l.webp',n:'Bolsas de basura Binbag 30 L',f:'Rollo 15 uds · 50 % reciclado',ref:'DS-BINBAG30',p:null,s:[]},
+ {id:136,cat:'desc',e:'🗑️',img:'img/bolsa-basura-eliot-50l.webp',n:'Bolsa de basura autocierre Eliot 50 L',f:'Rollo 15 uds',ref:'DS-ELIOT50',p:null,s:[]},
+ {id:137,cat:'desc',e:'🗑️',img:'img/saco-basura-85x105.webp',n:'Saco de basura Di-élite Host Extra 85×105',f:'Rollo 10 uds · autocierre',ref:'DS-DIEL85',p:null,s:[]},
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}
