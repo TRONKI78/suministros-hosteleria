@@ -3,7 +3,7 @@
 // (clave 'sh-catalogo') y se aplican encima de estos valores al cargar.
 (function(){
 var CATS=[
-  ['mant','Mantelería','🏁','#FDEBE5'],['desc','Desechables','🥡','#FFF4CC'],
+  ['mant','Mantelería','🏁','#FDEBE5'],['cris','Cristalería','🍷','#E6F3FA'],['desc','Desechables','🥡','#FFF4CC'],
   ['limp','Limpieza','🧹','#E3F1FB'],['celu','Celulosa','🧻','#F1ECE0'],['quim','Químicos','🧪','#EEE8F8']];
 // o: precio anterior (oferta) · low: últimas unidades · s: ficha técnica
 var P=[
@@ -73,6 +73,16 @@ var P=[
  {id:89,cat:'quim',e:'🌸',img:'img/ambientador-pa031.webp',n:'Ambientador manzana',f:'Garrafa 5 L',ref:'PA031',p:null,s:[]},
  {id:90,cat:'quim',e:'🧪',img:'img/dermak-vajillas-automaticas.webp',n:'Detergente vajillas automáticas aguas duras Dermak',f:'Garrafa 6 kg',ref:'QU-DERMAK',p:null,s:[]},
  {id:91,cat:'quim',e:'🧴',img:'img/jabon-manos-chicle.webp',n:'Jabón de manos chicle',f:'Garrafa 5 L',ref:'QU-JABCHI',p:null,s:[]},
+ // Cristalería: precio y descripción pendientes
+ {id:100,cat:'cris',e:'🥃',img:'img/vaso-chiquito-20.webp',n:'Vaso chiquito 20 cl Premium Glass',f:'Caja 12 uds · vidrio tensionado',ref:'MPPG220012',p:null,s:[]},
+ {id:101,cat:'cris',e:'🥛',img:'img/vaso-pinta-36.webp',n:'Vaso Pinta 36 cl Arcoroc',f:'Caja 12 uds · 85 × 88 mm',ref:'1005506',p:null,s:[]},
+ {id:102,cat:'cris',e:'🥛',img:'img/vaso-sidra-maxi-50.webp',n:'Vaso Sidra Maxi 50 cl Vicrila',f:'Caja 12 uds · templado',ref:'V0386',p:null,s:[]},
+ {id:103,cat:'cris',e:'🥃',img:'img/chupito-cok-48.webp',n:'Vaso chupito CoK 4,8 cl',f:'Pack 6 uds',ref:'CR-COK48',p:null,s:[]},
+ {id:104,cat:'cris',e:'🥃',img:'img/vaso-colombia-11.webp',n:'Vaso Colombia 11 cl Vicrila',f:'Caja 12 uds',ref:'CR-COLOM11',p:null,s:[]},
+ {id:105,cat:'cris',e:'🥃',img:'img/vaso-clasico-11.webp',n:'Vaso clásico 11 cl Premium Glass',f:'Caja 24 uds · vidrio tensionado',ref:'MPPG220615',p:null,s:[]},
+ {id:106,cat:'cris',e:'🥃',img:'img/vaso-saboya-11.webp',n:'Vaso Saboya 11 cl Bormioli Rocco',f:'Caja 6 uds · vidrio templado',ref:'CR-SABOYA11',p:null,s:[]},
+ {id:107,cat:'cris',e:'🍸',img:'img/copa-ibiza-63.webp',n:'Copa combinado Ibiza 63 cl Premium Glass',f:'Caja 6 uds',ref:'MPPPG210601',p:null,s:[]},
+ {id:108,cat:'cris',e:'🍷',img:'img/copa-sumiller-42.webp',n:'Copa Sumiller 42 cl Vintia',f:'Caja 6 uds',ref:'CR-SUMIL42',p:null,s:[]},
 ];
 P.forEach(function(p){p.base=p.p});
 try{var o=JSON.parse(localStorage.getItem('sh-catalogo')||'{}');P.forEach(function(p){var x=o[p.id];if(x){if(x.p!=null)p.p=x.p;p.out=!!x.out}})}catch(e){}

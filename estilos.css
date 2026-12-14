@@ -546,3 +546,7 @@ a.btn{text-decoration:none}
 /* Cinco familias: 2 columnas en móvil (la última a todo el ancho) y 5 en fila en tableta y ordenador */
 .cats>:last-child:nth-child(odd){grid-column:1/-1}
 @media (min-width:720px){.cats{grid-template-columns:repeat(5,minmax(0,1fr))}.cats>:last-child:nth-child(odd){grid-column:auto}}
+
+/* Seis familias: 2 columnas en móvil, 3 en tableta y 6 en fila en ordenador */
+@media (min-width:720px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1080px){.cats{grid-template-columns:repeat(6,minmax(0,1fr))}}
